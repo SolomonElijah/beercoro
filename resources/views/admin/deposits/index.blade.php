@@ -1,0 +1,64 @@
+@extends('layouts.admin')
+@section('title','Deposits')
+@section('page-title','Deposits')
+@section('content')
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div>
+        <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.4px">Deposits</h2>
+        <p style="font-size:13px;color:var(--t3);margin-top:2px">{{ $deposits->total() }} total records</p>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+        @foreach([''=>'All','pending'=>'Pending','approved'=>'Approved','rejected'=>'Rejected'] as $val=>$lbl)
+        <a href="{{ request()->fullUrlWithQuery(['status'=>$val]) }}"
+           style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:700;text-decoration:none;transition:all .15s;
+           {{ request('status')===$val
+               ? 'background:linear-gradient(135deg,#c8102e,#ff3a58);color:#fff;border:none;box-shadow:0 4px 12px rgba(200,16,46,0.3)'
+               : 'background:var(--glass);border:1px solid var(--border);color:var(--t2)' }}">{{ $lbl }}</a>
+        @endforeach
+    </div>
+</div>
+
+<div class="a-card">
+    <div style="overflow-x:auto">
+        <table class="a-table">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>User</th>
+                    <th>Amount</th>
+                    <th>Crypto</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($deposits as $d)
+                <tr>
+                    <td style="font-family:monospace;font-size:12px;color:var(--t2)">{{ $d->reference }}</td>
+                    <td>
+                        <div style="font-size:13.5px;font-weight:700">{{ $d->user->name }}</div>
+                        <div style="font-size:11px;color:var(--t3)">{{ $d->user->email }}</div>
+                    </td>
+                    <td style="font-weight:800;font-size:14px;color:#4ade80">${{ number_format($d->amount_usd,2) }}</td>
+                    <td style="font-size:12.5px;color:var(--t2)">{{ $d->crypto_symbol }}</td>
+                    <td>
+                        @if($d->status==='approved')   <span class="badge badge-green">Approved</span>
+                        @elseif($d->status==='rejected')<span class="badge badge-red">Rejected</span>
+                        @else                           <span class="badge badge-gold">Pending</span>
+                        @endif
+                    </td>
+                    <td style="font-size:12px;color:var(--t3)">{{ $d->created_at->format('M d, Y') }}<br>{{ $d->created_at->format('H:i') }}</td>
+                    <td><a href="{{ route('admin.deposits.show',$d) }}" class="btn-ghost btn-sm">Review</a></td>
+                </tr>
+                @empty
+                <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--t3)">No deposits found</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <div style="padding:14px 16px;border-top:1px solid var(--border)">{{ $deposits->links() }}</div>
+</div>
+
+@endsection
