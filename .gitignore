@@ -1,0 +1,115 @@
+# ==========================
+# Laravel
+# ==========================
+
+/vendor/
+/node_modules/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/bootstrap/cache/*
+!.gitignore
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Composer
+composer.phar
+
+# NPM
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
+
+# Pest
+.pest.cache
+
+# Laravel Pint
+.pint.cache
+
+# Rector
+.rector/
+
+# PHP CS Fixer
+.php-cs-fixer.cache
+
+# Coverage
+coverage/
+coverage.xml
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Cache
+.cache/
+
+# Build output
+/public/build
+/public/mix-manifest.json
+
+# Vite
+vite.config.ts.timestamp-*
+
+# Docker
+docker-compose.override.yml
+
+# SSL
+*.pem
+*.key
+*.crt
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.zip
+*.tar
+*.gz
+
+# Database
+*.sqlite
+
+# Ignore local environment
+.env.local
+.env.production
+.env.staging
+.env.testing
+
+# Ignore generated storage files but keep folders
+/storage/app/*
+!/storage/app/.gitignore
+
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+
+/storage/logs/*
+!/storage/logs/.gitignore
