@@ -186,5 +186,7 @@ function checkStrength(val) {
     label.textContent = t; label.style.color = c;
 }
 </script>
+
+@include('partials.language-switcher')
 </body>
 </html>

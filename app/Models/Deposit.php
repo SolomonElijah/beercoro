@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 class Deposit extends Model
 {
     protected $fillable = [
-        'reference', 'user_id', 'crypto_wallet_id',
+        'reference', 'user_id', 'method', 'crypto_wallet_id',
         'amount_usd', 'amount_crypto', 'crypto_symbol',
         'proof_image', 'tx_hash', 'status', 'admin_note',
         'approved_at', 'approved_by',

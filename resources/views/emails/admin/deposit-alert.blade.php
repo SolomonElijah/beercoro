@@ -29,7 +29,7 @@
 @endif
 @if(!empty($crypto))
 <tr>
-    <td style="padding:11px 16px;font-size:13px;color:#6b7280;font-weight:600;background:#fafafa">Crypto</td>
+    <td style="padding:11px 16px;font-size:13px;color:#6b7280;font-weight:600;background:#fafafa">Method</td>
     <td style="padding:11px 16px;font-size:13.5px;color:#111827;font-weight:700">{{ $crypto }}</td>
 </tr>
 @endif

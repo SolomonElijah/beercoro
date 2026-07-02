@@ -2,6 +2,8 @@
 @section('title','Home')
 @section('content')
 
+@include('partials.fomo-notifications')
+
 <style>
 /* ── Home-page responsive helpers ── */
 .video-wrap {

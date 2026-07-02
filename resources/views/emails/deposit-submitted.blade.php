@@ -22,10 +22,10 @@
     <td style="padding:11px 16px;font-size:13px;color:#111827;font-family:monospace;border-bottom:1px solid #f0f0f5">{{ $reference }}</td>
 </tr>
 @endif
-@if(!empty($crypto_symbol))
+@if(!empty($crypto))
 <tr>
-    <td style="padding:11px 16px;font-size:13px;color:#6b7280;font-weight:600;background:#fafafa">Crypto</td>
-    <td style="padding:11px 16px;font-size:13px;color:#111827;font-weight:700">{{ $crypto_symbol }}</td>
+    <td style="padding:11px 16px;font-size:13px;color:#6b7280;font-weight:600;background:#fafafa">Method</td>
+    <td style="padding:11px 16px;font-size:13px;color:#111827;font-weight:700">{{ $crypto }}</td>
 </tr>
 @endif
 </table>

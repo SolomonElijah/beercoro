@@ -167,5 +167,7 @@
         <a href="{{ route('register') }}" class="btn-secondary">Create an Account</a>
     </div>
 </div>
+
+@include('partials.language-switcher')
 </body>
 </html>

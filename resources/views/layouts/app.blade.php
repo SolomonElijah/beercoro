@@ -797,6 +797,9 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeMobSidebar();
 });
 </script>
+
+@include('partials.language-switcher')
+
 @stack('scripts')
 </body>
 </html>

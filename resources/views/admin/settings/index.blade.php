@@ -74,6 +74,93 @@
             </div>
         </div>
 
+        {{-- SEO & Social --}}
+        <div class="a-card" style="padding:22px">
+            <div style="font-size:14px;font-weight:800;letter-spacing:-0.2px;margin-bottom:18px;display:flex;align-items:center;gap:8px">
+                <span style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px">🔍</span>
+                SEO & Social
+            </div>
+            <div style="margin-bottom:16px">
+                <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Meta Description</label>
+                <textarea name="site_description" rows="2" maxlength="300" class="a-input" style="width:100%;resize:none"
+                          placeholder="A short summary shown in search results and social shares">{{ $settings['site_description']->value ?? '' }}</textarea>
+                <div style="font-size:11px;color:var(--t3);margin-top:5px">Used for the page description and Open Graph/Twitter description. Max 300 characters.</div>
+            </div>
+            <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Meta Keywords</label>
+                <input type="text" name="site_keywords" value="{{ $settings['site_keywords']->value ?? '' }}"
+                       class="a-input" style="width:100%" placeholder="e.g. investment platform, high yield investment">
+                <div style="font-size:11px;color:var(--t3);margin-top:5px">Comma-separated keywords. The Site Logo above is also used as the Open Graph/Twitter share image.</div>
+            </div>
+        </div>
+
+        {{-- Alternative Payment Methods --}}
+        <div class="a-card" style="padding:22px">
+            <div style="font-size:14px;font-weight:800;letter-spacing:-0.2px;margin-bottom:18px;display:flex;align-items:center;gap:8px">
+                <span style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.2);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px">🏦</span>
+                Alternative Payment Methods
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                <div style="font-size:12.5px;font-weight:700;color:var(--t2)">Bank Transfer</div>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                    <span style="font-size:11.5px;color:var(--t3);font-weight:600">{{ ($settings['bank_transfer_enabled']->value ?? false) ? 'Enabled' : 'Disabled' }}</span>
+                    <input type="hidden" name="bank_transfer_enabled" value="0">
+                    <input type="checkbox" name="bank_transfer_enabled" value="1" class="toggle toggle-sm toggle-success"
+                           {{ ($settings['bank_transfer_enabled']->value ?? false) ? 'checked' : '' }}>
+                </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+                <div>
+                    <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Bank Name</label>
+                    <input type="text" name="bank_name" value="{{ $settings['bank_name']->value ?? '' }}"
+                           class="a-input" style="width:100%" placeholder="e.g. First National Bank">
+                </div>
+                <div>
+                    <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Account Name</label>
+                    <input type="text" name="bank_account_name" value="{{ $settings['bank_account_name']->value ?? '' }}"
+                           class="a-input" style="width:100%" placeholder="Account holder name">
+                </div>
+                <div>
+                    <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Account Number</label>
+                    <input type="text" name="bank_account_number" value="{{ $settings['bank_account_number']->value ?? '' }}"
+                           class="a-input" style="width:100%" placeholder="0000000000">
+                </div>
+                <div>
+                    <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Routing Number / IBAN</label>
+                    <input type="text" name="bank_routing_number" value="{{ $settings['bank_routing_number']->value ?? '' }}"
+                           class="a-input" style="width:100%" placeholder="Optional">
+                </div>
+            </div>
+            <div style="margin-bottom:20px">
+                <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">Bank Instructions</label>
+                <textarea name="bank_instructions" rows="2" class="a-input" style="width:100%;resize:none"
+                          placeholder="Shown to users under the bank details, e.g. include your name as reference">{{ $settings['bank_instructions']->value ?? '' }}</textarea>
+                <div style="font-size:11px;color:var(--t3);margin-top:5px">Toggle "Enabled" above and fill in the Account Number to show Bank Transfer as a payment option.</div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                <div style="font-size:12.5px;font-weight:700;color:var(--t2)">PayPal</div>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                    <span style="font-size:11.5px;color:var(--t3);font-weight:600">{{ ($settings['paypal_enabled']->value ?? false) ? 'Enabled' : 'Disabled' }}</span>
+                    <input type="hidden" name="paypal_enabled" value="0">
+                    <input type="checkbox" name="paypal_enabled" value="1" class="toggle toggle-sm toggle-success"
+                           {{ ($settings['paypal_enabled']->value ?? false) ? 'checked' : '' }}>
+                </label>
+            </div>
+            <div style="margin-bottom:16px">
+                <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">PayPal Email</label>
+                <input type="email" name="paypal_email" value="{{ $settings['paypal_email']->value ?? '' }}"
+                       class="a-input" style="width:100%" placeholder="payments@example.com">
+            </div>
+            <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:7px">PayPal Instructions</label>
+                <textarea name="paypal_instructions" rows="2" class="a-input" style="width:100%;resize:none"
+                          placeholder="Shown to users under the PayPal email, e.g. send as Friends & Family">{{ $settings['paypal_instructions']->value ?? '' }}</textarea>
+                <div style="font-size:11px;color:var(--t3);margin-top:5px">Toggle "Enabled" above and fill in the PayPal Email to show PayPal as a payment option.</div>
+            </div>
+        </div>
+
         {{-- Notice Banner --}}
         <div class="a-card" style="padding:22px">
             <div style="font-size:14px;font-weight:800;letter-spacing:-0.2px;margin-bottom:18px;display:flex;align-items:center;gap:8px">

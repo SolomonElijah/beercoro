@@ -37,7 +37,7 @@
         <div style="flex:1;min-width:0">
             <div style="font-size:13.5px;font-weight:700;color:var(--t1)">{{ $d->reference }}</div>
             <div style="font-size:11.5px;color:var(--t3);margin-top:2px">
-                {{ $d->cryptoWallet->name ?? $d->crypto_symbol }} · {{ $d->created_at->format('M d, Y') }}
+                {{ $d->method === 'bank' ? 'Bank Transfer' : ($d->method === 'paypal' ? 'PayPal' : ($d->cryptoWallet->name ?? $d->crypto_symbol)) }} · {{ $d->created_at->format('M d, Y') }}
             </div>
             @if($d->admin_note)
             <div style="font-size:11px;color:var(--t3);margin-top:4px;background:rgba(255,255,255,0.04);border-radius:6px;padding:4px 8px">

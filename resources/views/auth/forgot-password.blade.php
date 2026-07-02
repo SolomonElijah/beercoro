@@ -126,5 +126,7 @@
         </a>
     </div>
 </div>
+
+@include('partials.language-switcher')
 </body>
 </html>

@@ -14,11 +14,13 @@ class ProcessDailyIncome extends Command
     {
         $this->info('Processing daily income...');
 
-        if ($this->option('dry-run')) {
+        $dryRun = (bool) $this->option('dry-run');
+
+        if ($dryRun) {
             $this->warn('DRY RUN mode - no changes will be made');
         }
 
-        $results = $service->processAllDailyIncome();
+        $results = $service->processAllDailyIncome($dryRun);
 
         $this->table(
             ['Status', 'Count'],

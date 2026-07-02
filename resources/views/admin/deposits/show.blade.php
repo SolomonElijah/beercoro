@@ -20,9 +20,9 @@
                 ['Reference',  '<span style="font-family:monospace;font-size:12px">'.$deposit->reference.'</span>'],
                 ['User',       $deposit->user->name.' <span style="color:var(--t3);font-size:11px">('.$deposit->user->email.')</span>'],
                 ['Amount',     '<span style="color:#4ade80;font-weight:800;font-size:15px">$'.number_format($deposit->amount_usd,2).'</span>'],
-                ['Crypto',     $deposit->crypto_symbol],
-                ['Network',    $deposit->cryptoWallet->network ?? '—'],
-                ['TX Hash',    '<span style="font-family:monospace;font-size:11px;word-break:break-all;">'.($deposit->tx_hash ?? 'Not provided').'</span>'],
+                ['Method',     $deposit->method === 'bank' ? 'Bank Transfer' : ($deposit->method === 'paypal' ? 'PayPal' : $deposit->crypto_symbol)],
+                ...($deposit->method === 'crypto' ? [['Network', $deposit->cryptoWallet->network ?? '—']] : []),
+                ['Payment Ref', '<span style="font-family:monospace;font-size:11px;word-break:break-all;">'.($deposit->tx_hash ?? 'Not provided').'</span>'],
                 ['Submitted',  $deposit->created_at->format('M d, Y H:i')],
             ] as [$label, $val])
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">

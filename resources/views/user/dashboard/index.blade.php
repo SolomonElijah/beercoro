@@ -2,6 +2,8 @@
 @section('title', 'Dashboard')
 @section('content')
 
+@include('partials.fomo-notifications')
+
 {{-- Greeting --}}
 <div style="margin-bottom:18px">
     <div style="font-size:13px;color:var(--t3);font-weight:500">Good day 👋</div>

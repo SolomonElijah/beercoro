@@ -168,6 +168,8 @@
         <a href="<?php echo e(route('register')); ?>" class="btn-secondary">Create an Account</a>
     </div>
 </div>
+
+<?php echo $__env->make('partials.language-switcher', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 </body>
 </html>
 <?php /**PATH C:\Users\hp\Downloads\bwbeers\resources\views/auth/login.blade.php ENDPATH**/ ?>

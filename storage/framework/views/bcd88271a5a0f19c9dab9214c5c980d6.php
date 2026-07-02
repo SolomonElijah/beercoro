@@ -4,9 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07070f">
-    <?php $siteName = setting('site_name','BW Beers'); $siteLogo = setting('site_logo'); $siteFavicon = setting('site_favicon'); ?>
+    <?php $siteName = setting('site_name','BW Beers'); $siteLogo = setting('site_logo'); $siteFavicon = setting('site_favicon'); $ogImage = $siteLogo ? asset('storage/'.$siteLogo) : null; ?>
     <title><?php echo $__env->yieldContent('title', $siteName); ?> — <?php echo e($siteName); ?></title>
     <?php if($siteFavicon): ?><link rel="icon" href="<?php echo e(asset('storage/'.$siteFavicon)); ?>"><?php endif; ?>
+
+    
+    <meta name="description" content="<?php echo $__env->yieldContent('meta_description', $siteDescription); ?>">
+    <meta name="keywords" content="<?php echo $__env->yieldContent('meta_keywords', $siteKeywords); ?>">
+    <link rel="canonical" href="<?php echo e(url()->current()); ?>">
+
+    
+    <meta property="og:site_name" content="<?php echo e($siteName); ?>">
+    <meta property="og:title" content="<?php echo $__env->yieldContent('og_title', $siteName); ?>">
+    <meta property="og:description" content="<?php echo $__env->yieldContent('meta_description', $siteDescription); ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo e(url()->current()); ?>">
+    <?php if($ogImage): ?><meta property="og:image" content="<?php echo e($ogImage); ?>"><?php endif; ?>
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo $__env->yieldContent('og_title', $siteName); ?>">
+    <meta name="twitter:description" content="<?php echo $__env->yieldContent('meta_description', $siteDescription); ?>">
+    <?php if($ogImage): ?><meta name="twitter:image" content="<?php echo e($ogImage); ?>"><?php endif; ?>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root{
@@ -224,47 +243,7 @@ window.addEventListener('scroll', () => {
 });
 </script>
 
-
-<div id="google_translate_element"
-     style="position:fixed;bottom:16px;right:16px;z-index:1000"></div>
-
-<style>
-/* Override Google Translate default widget styles */
-#google_translate_element .goog-te-gadget {
-    font-family: inherit !important;
-    font-size: 0 !important;
-}
-#google_translate_element .goog-te-gadget-simple {
-    background: rgba(10,10,20,0.92) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    border-radius: 10px !important;
-    padding: 7px 12px !important;
-    backdrop-filter: blur(16px) !important;
-}
-#google_translate_element .goog-te-gadget-simple .goog-te-menu-value span {
-    color: rgba(255,255,255,0.75) !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-}
-#google_translate_element .goog-te-gadget-simple img { display:none !important; }
-/* Hide Google Translate top banner */
-.goog-te-banner-frame { display: none !important; }
-body { top: 0 !important; }
-</style>
-
-<script type="text/javascript">
-/* ─── GOOGLE TRANSLATE ──────────────────────────── */
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        autoDisplay: false,
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        multilanguagePage: true,
-    }, 'google_translate_element');
-}
-</script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
-
+<?php echo $__env->make('partials.language-switcher', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
 <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>

@@ -5,14 +5,13 @@ namespace App\Services;
 use App\Models\UserPackage;
 use App\Models\DailyIncomeLog;
 use App\Models\User;
-use App\Jobs\SendEmailNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class IncomeService
 {
-    public function processAllDailyIncome(): array
+    public function processAllDailyIncome(bool $dryRun = false): array
     {
         $results = ['credited' => 0, 'skipped' => 0, 'expired' => 0, 'errors' => 0];
 
@@ -23,7 +22,7 @@ class IncomeService
 
         foreach ($packages as $package) {
             try {
-                $result = $this->processSinglePackage($package);
+                $result = $this->processSinglePackage($package, $dryRun);
                 $results[$result]++;
             } catch (\Exception $e) {
                 Log::error("Daily income error for package {$package->id}: " . $e->getMessage());
@@ -34,7 +33,7 @@ class IncomeService
         return $results;
     }
 
-    public function processSinglePackage(UserPackage $package): string
+    public function processSinglePackage(UserPackage $package, bool $dryRun = false): string
     {
         // Already credited today
         if ($package->hasEarnedTodayAlready()) {
@@ -43,8 +42,14 @@ class IncomeService
 
         // Check if expired
         if ($package->expires_at->isPast()) {
-            $package->update(['is_active' => false, 'days_remaining' => 0]);
+            if (!$dryRun) {
+                $package->update(['is_active' => false, 'days_remaining' => 0]);
+            }
             return 'expired';
+        }
+
+        if ($dryRun) {
+            return 'credited';
         }
 
         DB::transaction(function () use ($package) {
@@ -72,11 +77,8 @@ class IncomeService
                 $package->update(['is_active' => false]);
             }
 
-            // Queue email
-            dispatch(new SendEmailNotification($user, 'daily_income', [
-                'amount'       => $amount,
-                'package_name' => $package->package->name ?? 'Package',
-            ]))->onQueue('emails');
+            // Daily income email intentionally disabled for now (would be one email per user per day).
+            // Re-enable by dispatching SendEmailNotification($user, 'daily_income', [...]) on the 'emails' queue.
         });
 
         return 'credited';

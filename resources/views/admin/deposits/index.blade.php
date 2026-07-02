@@ -27,7 +27,7 @@
                     <th>Reference</th>
                     <th>User</th>
                     <th>Amount</th>
-                    <th>Crypto</th>
+                    <th>Method</th>
                     <th>Status</th>
                     <th>Date</th>
                     <th>Action</th>
@@ -42,7 +42,7 @@
                         <div style="font-size:11px;color:var(--t3)">{{ $d->user->email }}</div>
                     </td>
                     <td style="font-weight:800;font-size:14px;color:#4ade80">${{ number_format($d->amount_usd,2) }}</td>
-                    <td style="font-size:12.5px;color:var(--t2)">{{ $d->crypto_symbol }}</td>
+                    <td style="font-size:12.5px;color:var(--t2)">{{ $d->method === 'bank' ? 'Bank Transfer' : ($d->method === 'paypal' ? 'PayPal' : $d->crypto_symbol) }}</td>
                     <td>
                         @if($d->status==='approved')   <span class="badge badge-green">Approved</span>
                         @elseif($d->status==='rejected')<span class="badge badge-red">Rejected</span>

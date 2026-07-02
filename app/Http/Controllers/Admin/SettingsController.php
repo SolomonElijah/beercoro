@@ -18,7 +18,18 @@ class SettingsController extends Controller {
     {
         $r->validate([
             'site_name'                => 'nullable|string|max:100',
+            'site_description'         => 'nullable|string|max:300',
+            'site_keywords'            => 'nullable|string|max:255',
             'admin_email'              => 'nullable|email',
+            'bank_transfer_enabled'    => 'nullable|boolean',
+            'bank_name'                => 'nullable|string|max:150',
+            'bank_account_name'        => 'nullable|string|max:150',
+            'bank_account_number'      => 'nullable|string|max:60',
+            'bank_routing_number'      => 'nullable|string|max:60',
+            'bank_instructions'        => 'nullable|string|max:500',
+            'paypal_enabled'           => 'nullable|boolean',
+            'paypal_email'             => 'nullable|email|max:150',
+            'paypal_instructions'      => 'nullable|string|max:500',
             'notice_text'              => 'nullable|string',
             'referral_commission_usd'  => 'nullable|numeric|min:0',
             'referral_unlock_count'    => 'nullable|integer|min:1',
